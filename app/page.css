@@ -1,0 +1,67 @@
+/* Target the sidebar and desktop features on mobile only (under 768px) */
+@media (max-width: 767px) {
+  #side-bar, .assessment-badge, .search-input {
+    display: none !important;
+  }
+
+  .dropdown {
+    display: flex !important; 
+    align-items: center;
+  }
+
+  .chat-tab {
+    max-height: 428px !important;
+    margin: 0 !important;
+  }
+}
+
+/* Styled Dropdown Container - Matches App Theme */
+.dropdown-content {
+  position: absolute;
+  top: 64px; /* Adjusted to sit perfectly below header */
+  left: 0;
+  background-color: #1C2541; /* Matches sidebar color */
+  min-width: 220px;
+  border: 1px solid rgba(58, 80, 107, 0.5); /* Matches application border token */
+  border-radius: 0.75rem; /* Clean rounded corners matching buttons */
+  box-shadow: 0px 10px 25px -5px rgba(0, 0, 0, 0.5); /* Rich dark shadow fallback */
+  padding: 0.5rem;
+}
+
+/* Styled Dropdown Interactive Link Elements */
+.dropdown-content a {
+  color: #9CA3AF; /* Muted gray text color matching inactive icons */
+  padding: 10px 16px;
+  text-decoration: none;
+  display: flex !important; /* Forces layout tracking inside array box */
+  align-items: center;
+  gap: 12px; /* Generates spacing between text and lucide-icons */
+  font-size: 0.875rem; /* text-sm layout standard */
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Interactive Hover & Focus State overrides */
+.dropdown-content a:hover {
+  background-color: rgba(58, 80, 107, 0.4);
+  color: #FFFFFF;
+}
+
+/* Highlighting Active Tracking Tab state directly inside the mobile dropdown list container */
+.dropdown-content a.active-link {
+  background-color: rgba(58, 80, 107, 0.6);
+  color: #E0A96D !important; /* Gold tone identifier matched directly to active nav tabs */
+}
+
+/*
+.posts-container {
+  margin: 0 40px 0 40px;
+}
+  */
+
+.chat-tab {
+  max-height: 540px;
+  min-height: 540px;
+  margin: 0 40px 0 40px;
+}

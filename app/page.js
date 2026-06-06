@@ -1,63 +1,149 @@
-import Image from "next/image";
+"use client";
+import React, { useState } from 'react';
+import { 
+  BarChart3, 
+  Search, 
+  Menu,
+  Sparkles,
+  LayoutDashboard
+} from 'lucide-react';
 
-export default function Home() {
+import { getServerSession } from "next-auth";
+import { authOptions } from "./api/auth/[...nextauth]/options";
+
+import OverviewTab from './components/OverviewTab.js'
+import AITab from './components/AIChatTab';
+import './page.css';
+
+export default async function HomePage() {
+  const session = await getServerSession(authOptions);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false); // Controls mobile menu state
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="flex h-screen bg-[#0B132B] text-[#F4F5F7] font-sans overflow-hidden">
+      
+      {/* 1. SIDEBAR */}
+      <aside id="side-bar" className="w-64 bg-[#1C2541] border-r border-[#3A506B]/40 flex flex-col justify-between">
+        <div>
+          {/* Logo / Title */}
+          <div className="p-6 border-b border-[#3A506B]/40 flex items-center gap-3">
+            <LayoutDashboard className="text-[#64DFDF] h-6 w-6" /> 
+            <h1 className="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-[#64DFDF]">
+              Meta<span className="text-[#E0A96D] font-medium ml-1">Analytics</span>
+            </h1>
+          </div>
+
+          {/* Navigation Items */}
+          <nav className="p-4 space-y-2">
+            <button 
+              onClick={() => setActiveTab('overview')}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                activeTab === 'overview' 
+                  ? 'bg-[#3A506B]/60 text-[#E0A96D] border-l-4 border-[#E0A96D]' 
+                  : 'text-gray-400 hover:bg-[#3A506B]/30 hover:text-white'
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <BarChart3 className="h-5 w-5" />
+              Metrics Overview
+            </button>
+            <button 
+              onClick={() => setActiveTab('ai-insights')}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                activeTab === 'ai-insights' 
+                  ? 'bg-[#3A506B]/60 text-[#E0A96D] border-l-4 border-[#E0A96D]' 
+                  : 'text-gray-400 hover:bg-[#3A506B]/30 hover:text-white'
+              }`}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <Sparkles className="h-5 w-5" />
+              AI Assistant
+            </button>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* User profile footer section */}
+        <div className="p-4 border-t border-[#3A506B]/40 flex items-center gap-3 bg-[#111A36]">
+          <div className="h-9 w-9 rounded-full bg-[#E0A96D] flex items-center justify-center text-[#0B132B] font-bold">
+            {(session?.user?.avatar)? (<image src={session?.user?.avatar}/>):SM}
+          </div>
+          <div>
+            <p className="text-sm font-medium">{session?.user?.name}</p>
+            <p className="text-xs text-gray-400">{session?.user?.role}</p>
+          </div>
+        </div>
+      </aside>
+
+      {/* 2. MAIN CONTENT AREA */}
+      <main className="flex-1 flex flex-col overflow-y-auto">
+        
+        {/* Top bar / Search Header */}
+        <header className="h-16 bg-[#1C2541]/50 backdrop-blur-md px-4 lg:px-8 md:gap-1 flex items-center justify-between border-b border-[#3A506B]/30">
+          <div className='flex flex-row h-full items-center relative'>
+            
+            {/* Dropdown Wrapper Container */}
+            <div style={{display: 'none'}} className="dropdown h-full">
+              <button 
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className='mobile-memu h-full px-2'
+              >
+                <Menu className='text-gray-400' />
+              </button>
+              
+              {/* Conditional dropdown content renderer */}
+              {isDropdownOpen && (
+                <div className="dropdown-content">
+                  <a 
+                    href="#overview" 
+                    className={activeTab === 'overview' ? 'active-link' : ''}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActiveTab('overview');
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    <BarChart3 className="h-4 w-4" />
+                    Metrics Overview
+                  </a>
+                  <a 
+                    href="#ai-insights" 
+                    className={activeTab === 'ai-insights' ? 'active-link' : ''}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setActiveTab('ai-insights');
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    AI Assistant
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <div className="relative w-72">
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <input 
+                type="text" 
+                placeholder="Quick search data..." 
+                className="w-full bg-[#0B132B] text-sm text-white pl-10 pr-4 py-2 rounded-full border border-[#3A506B]/50 focus:outline-none focus:border-[#E0A96D] transition-colors"
+              />
+            </div>
+          </div>
+          <div className="assessment-badge flex items-center gap-2 text-xs bg-[#E0A96D]/10 text-[#E0A96D] px-3 py-1.5 rounded-full font-semibold border border-[#E0A96D]/30">
+            <span className="h-2 w-2 rounded-full bg-[#E0A96D] animate-pulse"></span>
+            Assessment Mode
+          </div>
+        </header>
+
+        {/* Dynamic Dashboard Body */}
+        <div className="p-4 lg:p-8 flex-1 space-y-8">
+          
+          {activeTab === 'overview' ? (
+            <OverviewTab />
+          ) : (
+            <AITab />
+          )}
+
         </div>
       </main>
     </div>
