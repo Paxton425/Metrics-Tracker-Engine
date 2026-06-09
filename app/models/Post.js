@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 
 const PostSchema = new mongoose.Schema({
   postId: String,
+  facebookUserId: { type: String, required: true }, // Links directly to dbUser.facebook.userId
   content: {
     caption: String,
     media: String,

@@ -6,7 +6,7 @@ export async function proxy(request) {
   // Read the secure NextAuth JWT cookie straight from the request headers
   const token = await getToken({ 
     req: request, 
-    secret: process.env.NEXTAUTH_SECRET 
+    secret: process.env.NEXTAUTH_SECRET
   });
 
   const { pathname } = request.nextUrl;
